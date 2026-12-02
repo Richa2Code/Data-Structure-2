@@ -33,6 +33,64 @@ void insert_begin()
   head = newnode;
 }
 
+void insert_rear()
+{
+  struct node *newnode;
+  newnode = (struct node *)malloc(sizeof(struct node));
+  struct node *ptr = head;
+
+  if (head == NULL)
+  {
+    insert_begin();
+    return;
+  }
+
+  printf("\nEnter the element : ");
+  scanf("%d", &newnode->data);
+
+  while (ptr != NULL && ptr->next == NULL)
+  {
+    ptr = ptr->next;
+  }
+
+  ptr->next = newnode;
+  newnode->prev = ptr;
+  newnode->next = NULL;
+}
+
+void insert_after()
+{
+  struct node *newnode;
+  newnode = (struct node *)malloc(sizeof(struct node));
+
+  struct node *ptr = head;
+  int value;
+  printf("Enter the value after which you want insertion : ");
+  scanf("%d", &value);
+
+  if (head == NULL)
+  {
+    printf("List is empty.\n");
+    return;
+  }
+
+  while (ptr->data != value)
+  {
+    ptr = ptr->next;
+  }
+
+  if (ptr == NULL)
+  {
+    printf("\nNode not found\n");
+    return;
+  }
+
+  ptr->next->prev = newnode;
+  newnode->next = ptr->next;
+  ptr->next = newnode;
+  newnode->prev = ptr;
+}
+
 void display()
 {
   struct node *ptr = head;
