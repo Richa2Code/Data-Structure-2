@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-int bubble(int arr[], int n)
+void bubble(int arr[], int n)
 {
   for (int i = 0; i < n - 1; i++)
   {
